@@ -126,7 +126,7 @@
             }
         })
 
-        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '')
+        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '').replaceAll('<div></div>', '')
         
         contentArea.innerHTML=newHTML
 
