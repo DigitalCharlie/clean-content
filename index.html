@@ -126,8 +126,9 @@
             }
         })
 
-        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '')
-        let finalHTML = newHTML.replaceAll('<div></div>', '')
+        let stageOne = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '')
+        let stageTwo = stageOne.replaceAll('<em></em>', '').replaceAll('<strong></strong>', '').replaceAll('<u></u>', '').replaceAll('<s></s>', '')
+        let finalHTML = stageTwo.replaceAll('<div></div>', '')
         
         contentArea.innerHTML=finalHTML
 
