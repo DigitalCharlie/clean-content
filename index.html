@@ -126,13 +126,13 @@
             }
         })
 
-        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('<div></div>', '')
+        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '')
         
         contentArea.innerHTML=newHTML
 
     }
     
-    async function copyToClipboard() {
+    async function copyToClipboard(e) {
         cleanTheData()
         const clipboardItem = new ClipboardItem({
             "text/plain": new Blob(
@@ -147,17 +147,25 @@
 
         await navigator.clipboard.write([clipboardItem]);
         
-        alert('copied')
+        if(e.target.id != "copyAndClear") {
+            alert('copied')
+        }
     }
 
-    function clearContents() {
+    function clearContents(e) {
         contentArea.innerHTML = ''
-        alert('clear')
+        if(e.target.id === "copyAndClear") {
+            alert('cac')
+        } else {
+            alert('clear')
+        }
     }
 
     function alert(status) {
         statusBox.classList.replace('hide', 'show')
-        statusBox.textContent = status === 'copied' ? "Copied!" : "Cleared"
+        statusBox.textContent = status === 'copied' ? "Copied!" 
+                                        : 'cac' ? "Copied and cleared!"
+                                        : "Cleared!"
         setTimeout(()=> {
             statusBox.classList.replace('show', 'hide')
         }, 500)
