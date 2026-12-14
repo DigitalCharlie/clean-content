@@ -111,9 +111,6 @@
                 if(window.getComputedStyle(element).getPropertyValue("vertical-align") === "super") {
                     element.innerHTML = `<sup>${element.innerHTML}</sup>`            
                 }
-                if(window.getComputedStyle(element).getPropertyValue("text-decoration") === "underline") {
-                    element.innerHTML = `<u>${element.innerHTML}</u>`            
-                }
                 if(window.getComputedStyle(element).getPropertyValue("text-decoration") === "strikethrough") {
                     element.innerHTML = `<s>${element.innerHTML}</s>`            
                 }
