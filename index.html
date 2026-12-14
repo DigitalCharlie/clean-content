@@ -126,9 +126,10 @@
             }
         })
 
-        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '').replaceAll('<div></div>', '')
+        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('&nbsp;', '').replaceAll('<br>', '')
+        let finalHTML = newHTML.replaceAll('<div></div>', '')
         
-        contentArea.innerHTML=newHTML
+        contentArea.innerHTML=finalHTML
 
     }
     
