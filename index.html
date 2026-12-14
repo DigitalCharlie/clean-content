@@ -29,6 +29,9 @@
             color:white;
             transition:.25s;
         }
+        #copyAndClear:not(:hover) {
+            background-color:blue;
+        }
         #copyButton:not(:hover) {
             background-color:green ;
         }
@@ -79,6 +82,7 @@
         <p>No more spans that define the font weight as normal or text direction as right to left. Only bold, italic, and superscript will be left.</p>
         <p>All formatting elements (headings, lists, etc) will be left alone.</p>
         <div class="button-container">
+            <button id="copyAndClear">Copy and clear</button>
             <button id="copyButton">Copy clean content</button>
             <button id="clearButton">Clear content</button>
         </div>
@@ -90,6 +94,7 @@
 <script>
     const clearButton = document.querySelector('#clearButton')
     const copyButton = document.querySelector('#copyButton')
+    const copyAndClear = document.querySelector('#copyAndClear')
     const contentArea = document.querySelector('.paste-input')
     const statusBox = document.querySelector('#status')
 
@@ -97,7 +102,7 @@
         contentArea.querySelectorAll('*').forEach((element) => {
             let attrLen = element.attributes.length
             if (attrLen > 0) {
-                if(window.getComputedStyle(element).getPropertyValue("font-weight") === "700") {
+                if(window.getComputedStyle(element).getPropertyValue("font-weight") >= "600") {
                     element.innerHTML = `<strong>${element.innerHTML}</strong>`
                 }
                 if(window.getComputedStyle(element).getPropertyValue("font-style") === "italic") {
@@ -105,6 +110,12 @@
                 }
                 if(window.getComputedStyle(element).getPropertyValue("vertical-align") === "super") {
                     element.innerHTML = `<sup>${element.innerHTML}</sup>`            
+                }
+                if(window.getComputedStyle(element).getPropertyValue("text-decoration") === "underline") {
+                    element.innerHTML = `<u>${element.innerHTML}</u>`            
+                }
+                if(window.getComputedStyle(element).getPropertyValue("text-decoration") === "strikethrough") {
+                    element.innerHTML = `<s>${element.innerHTML}</s>`            
                 }
                 let attrArray = Array.from(element.attributes)
                 attrArray.forEach((attribute => {
@@ -115,7 +126,7 @@
             }
         })
 
-        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '')
+        let newHTML = contentArea.innerHTML.replaceAll('<span>', '').replaceAll('</span>', '').replaceAll('</p><br>', '')
         
         contentArea.innerHTML=newHTML
 
@@ -156,6 +167,9 @@
 
     copyButton.addEventListener('click', copyToClipboard)
     clearButton.addEventListener('click', clearContents)
+    copyAndClear.addEventListener('click', copyToClipboard)
+    copyAndClear.addEventListener('click', clearContents)
+
 
 </script>
 
